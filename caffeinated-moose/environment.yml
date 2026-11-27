@@ -1,0 +1,14 @@
+name: caffeinated-moose
+
+channels:
+  - defaults
+
+dependencies:
+  - python=3.13.5
+  - pip
+  - pip:
+      - ollama==0.6.3
+      - langchain==1.5.2
+      - langchain-ollama==1.2.0
+      - pytest==9.2.0
+      - pydantic==2.14.4
