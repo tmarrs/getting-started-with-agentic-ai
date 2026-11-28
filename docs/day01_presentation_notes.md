@@ -94,7 +94,40 @@ Additional concept preview: tool calling resembles a callback request. The model
 
 ## 4. Development environment and reproducibility
 
-Observed local environment: Intel Mac, 64 GB RAM, 2 TB disk; Docker Desktop allocation 8 GB (retain). Docker 29.2.1, Compose 5.0.2, Python 3.13.5, Conda environment `caffeinated-moose`, PyCharm. Project: `~/projects/caffeinated-moose`.
+Observed local environment: Intel Mac, 64 GB RAM, 2 TB disk; Docker Desktop allocation 8 GB (retain). Docker 29.2.1, Compose 5.0.2, Python 3.13.5, Conda environment `caffeinated-moose`, PyCharm. Repository root: `~/projects/getting-started-with-agentic-ai`. Application directory: `~/projects/getting-started-with-agentic-ai/caffeinated-moose`.
+
+### Repository and development workflow
+
+GitHub: https://github.com/tmarrs/getting-started-with-agentic-ai (Apache License 2.0).
+
+```text
+getting-started-with-agentic-ai/
+├── .gitignore
+├── LICENSE
+├── docs/
+├── slides/
+└── caffeinated-moose/
+    ├── .gitignore
+    ├── compose.yaml
+    ├── demo01_llm/
+    ├── environment.yml
+    ├── environment.lock.yml
+    └── main.py
+```
+
+The root `.gitignore` excludes macOS and PyCharm artifacts; the application `.gitignore` retains its Python-specific rules. PyCharm opens the repository root with the existing `caffeinated-moose` Conda interpreter (`/opt/anaconda3/envs/caffeinated-moose/bin/python`). The CLI is the authoritative execution environment; IDE Run configurations are not required. Basic inference passed a CLI smoke test after relocation.
+
+Use GitHub Flow: capability-based branches directly from `main`, pull requests into `main`, and branch deletion after merging. No intermediate development branch. Personal Git identity is configured locally in this repository; global and corporate Git settings remain unchanged.
+
+After merging a pull request and deleting its remote branch:
+
+```bash
+git switch main
+git pull --ff-only --prune
+git branch -d <branch-name>
+```
+
+Verify with `git status` and `git --no-pager branch -a`.
 
 | Architectural role | Implementation |
 |---|---|
@@ -353,7 +386,7 @@ flowchart TD
     end
 ```
 
-No separate JSON Schema file is needed; Pydantic generates it dynamically. To inspect the schema from the project root:
+No separate JSON Schema file is needed; Pydantic generates it dynamically. To inspect the schema from the `caffeinated-moose/` application directory:
 
 ```bash
 (cd demo01_llm && python -c 'import json; from order import Order; print(json.dumps(Order.model_json_schema(), indent=2))')
@@ -523,14 +556,18 @@ Include the three recurring engineering themes from Section 2. Preserve layered 
 | Establish development environment | Complete for Demo 1 |
 | Learn essential LLM concepts | Complete |
 | Build Demo 1 (including OO refactoring) | Complete; five examples verified, affected examples regression-tested |
-| Consolidate presentation material | Captured in this document; repository persistence pending user action |
+| Consolidate presentation material | Complete; notes committed and relocated to repository-level `docs/` |
+| GitHub repository and workflow | Complete; Day 1 deliverables merged into `main` |
+| Local machine housekeeping | Complete; obsolete PyCharm project and five Udemy Kubernetes deployments removed |
+| Post-relocation verification | Complete; CLI inference passed and Conda interpreter verified |
 
-### Outstanding housekeeping
+**Day 1 complete as of November 27, 2026.**
+
+### Remaining verification and deferred work
 
 - Confirm Pydantic exact version and explicit dependency pin in `environment.yml`.
-- Confirm environment export if retaining one, and remove machine-specific prefix before committing.
-- Save this document as `docs/day01_presentation_notes.md` and commit intended Day 1 changes in the local Git repository.
-- Day 2: stop obsolete local Kubernetes workloads from prior coursework; remove obsolete PyCharm project and recent entry after checking contents. Native Ollama cleanup has not been independently verified.
+- Verify the committed `environment.lock.yml` does not contain a machine-specific prefix. The export is retained for reproducibility.
+- Native Ollama cleanup has not been independently verified; investigate only if it interferes with the demos.
 - Defer further performance tuning unless necessary. Tool calling and agent latency remain untested.
 
 ### Known limitations
