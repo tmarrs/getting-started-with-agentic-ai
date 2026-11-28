@@ -1,0 +1,39 @@
+
+[
+  {
+    "policy_id": "POL-001",
+    "title": "Return Policy",
+    "category": "Returns",
+    "content": "Customers may return unopened bags of coffee within 30 days of purchase. Opened bags cannot be returned. Refunds are issued to the original payment method."
+  },
+  {
+    "policy_id": "POL-002",
+    "title": "Shipping Policy",
+    "category": "Shipping",
+    "content": "Orders are shipped within two business days. Standard shipping costs $5.99. Orders of $50 or more qualify for free standard shipping. Expedited shipping is available for an additional charge."
+  },
+  {
+    "policy_id": "POL-003",
+    "title": "Order Cancellation Policy",
+    "category": "Orders",
+    "content": "Customers may cancel an order before it has shipped. Once an order has shipped, customers must follow the return policy. Cancelled orders receive a full refund."
+  },
+  {
+    "policy_id": "POL-004",
+    "title": "Inventory Availability Policy",
+    "category": "Inventory",
+    "content": "Products that are out of stock cannot be ordered. Customers may request notification when products become available again. Inventory availability is confirmed during order placement."
+  },
+  {
+    "policy_id": "POL-005",
+    "title": "Damaged Merchandise Policy",
+    "category": "Returns",
+    "content": "Customers receiving damaged merchandise must report the damage within seven days of delivery. Damaged products are eligible for a replacement or full refund at no additional cost."
+  },
+  {
+    "policy_id": "POL-006",
+    "title": "Payment Policy",
+    "category": "Payments",
+    "content": "We accept major credit cards, debit cards, and PayPal. Payment is collected when an order is placed. Orders with declined payments will not be processed."
+  }
+]
