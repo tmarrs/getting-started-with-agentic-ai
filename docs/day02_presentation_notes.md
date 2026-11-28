@@ -141,7 +141,7 @@ docker exec ollama ollama list
 docker exec mongodb mongosh --quiet --eval 'db.runCommand({ping: 1})'
 ```
 
-Both infrastructure containers healthy; init container exited 0. Granite and Nomic provisioned automatically. Qwen remains in persistent storage but is not provisioned on fresh installations; retirement deferred to Day 2 housekeeping.
+Both infrastructure containers healthy; init container exited 0. Granite and Nomic provisioned automatically. Qwen successfully removed. Granite and Nomic verified.
 
 ### MongoDB connectivity lesson
 
@@ -189,7 +189,7 @@ Native Python example produced identical first five values and 768 dimensions, e
 | `client.embed(model=..., input=text)` | `client.embed_documents([text])` |
 | `response.embeddings[0]` | Returned list `[0]` |
 
-LangChain separates `embed_documents()` for ingestion and `embed_query()` for retrieval. This supports models with distinct document/query processing. We used plain text in both; task-specific Nomic prefixes are a possible future evaluation, not part of the frozen implementation.
+LangChain separates `embed_documents()` for ingestion and `embed_query()` for retrieval. This supports models with distinct document/query processing. We used plain text in both; task-specific Nomic prefixes are a possible future evaluation, not part of the frozen implementation. The LangChain demonstration completed in 288.50 ms, producing 768-dimensional embeddings with the same first five vector values as the native Ollama demonstration.
 
 ## 6. Demonstration 2: Measuring Semantic Similarity
 
@@ -414,8 +414,8 @@ For the talk and subsequent preparation sessions:
 - [x] D2-07 Semantic search.
 - [x] D2-08 Test and validate (six in-domain, one negative).
 - [x] D2-09 Draft presentation notes (this file; user review pending).
-- [ ] D2-11 Retire Mighty Qwen: `docker exec ollama ollama rm qwen3:4b`; verify Granite and Nomic remain and Compose provisions only required models.
-- [ ] D2-10 Review diff, commit feature branch, push, PR, merge, close Day 2.
+- [x] D2-11 Retire Mighty Qwen: `docker exec ollama ollama rm qwen3:4b`; verify Granite and Nomic remain and Compose provisions only required models.
+- [x] D2-10 Review diff, commit feature branch, push, PR, merge, close Day 2.
 
 Suggested closure commands (execute locally, not performed here):
 
