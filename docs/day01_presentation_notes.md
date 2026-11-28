@@ -590,3 +590,83 @@ Day 2: embeddings and semantic search. Continue the same business case and exten
 | December 9 | CSOSUG presentation |
 
 Milestones unchanged. JEV remains optional.
+
+## 11. Subsequent Findings from Day 3 (November 28, 2026)
+
+### Model Selection Revisited
+
+During Day 3 RAG development, we reconsidered Granite
+due to inference latency concerns.
+
+We evaluated Qwen 3 (1.7B) as a potential replacement,
+using the same question about the difference between
+a latte and a cappuccino.
+
+| Model | Initial CLI | Warm CLI |
+|---|---:|---:|
+| Qwen 3:1.7B (thinking disabled) | 95.17 s | 101.57 s |
+| Granite 4:3B | 59.66 s | 46.85 s |
+
+Despite having fewer parameters, Qwen generated more
+verbose responses, exhibited higher overall latency,
+and produced less accurate answers in these tests.
+
+Decision: retain Granite and remove Qwen.
+
+### Prompt Engineering for Performance
+
+Rather than replacing Granite, we introduced an explicit
+behavioral constraint:
+
+> Answer in no more than two sentences.
+
+The constrained prompt produced concise, accurate answers
+with substantially lower observed latency.
+
+| Experiment | Elapsed |
+|---|---:|
+| Original Granite prompt (warm) | 46.849 s |
+| Constrained prompt, test 1 | 12.392 s |
+| Constrained prompt, test 2 | 11.381 s |
+| Average constrained response | 11.887 s |
+
+- Observed latency reduction: 74.6%.
+- Observed speedup: approximately 3.94x.
+- Both constrained responses met the 15-second latency target.
+
+These are individual experimental observations, not
+controlled inference throughput benchmarks.
+
+### Presentation Takeaways
+
+- Smaller models do not necessarily produce faster
+  application responses.
+- Generated output length affects inference latency.
+- Prompt engineering can improve performance and
+  user experience.
+- Reducing generated tokens can also reduce inference
+  costs in token-priced environments.
+- Warm up the model before live demonstrations.
+- Measure before making architectural changes.
+
+**Optimize the workload before replacing the infrastructure.**
+
+Prompt engineering guides model behavior but does not
+guarantee compliance or business correctness.
+
+### Disposition
+
+Retain granite4:3b as the generative LLM.
+
+Apply the two-sentence constraint to customer-facing
+RAG demonstrations and subsequent demonstrations where
+appropriate.
+
+Preserve the original Day 1 demonstrations, prompts,
+measurements and architectural decisions.
+
+See `day03_presentation_notes.md` for the complete
+Day 3 experiments, measurements and architectural
+findings.
+
+Day 1 remains officially closed.
