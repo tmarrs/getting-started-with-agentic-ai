@@ -21,9 +21,26 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["ollama"]
-    command: ["pull", "granite4:3b"]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        ollama pull granite4:3b &&
+        ollama pull nomic-embed-text:v1.5
     restart: "no"
+
+  mongodb:
+    image: mongodb/mongodb-atlas-local:8.0.6
+    container_name: mongodb
+    hostname: mongodb
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+      - mongodb-search:/data/mongot
 
 volumes:
   ollama-data:
+  mongodb-data:
+  mongodb-config:
+  mongodb-search:
