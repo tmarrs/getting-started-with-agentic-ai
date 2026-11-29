@@ -9,6 +9,18 @@
 **Case study:** The Caffeinated Moose - Order Fulfillment
 
 ## 1. Presentation narrative: Why RAG?
+**The Big Idea: RAG supplies business knowledge
+without retraining the model.**
+
+RAG augments the prompt, not the model. By retrieving
+relevant business knowledge and supplying it at
+inference time, we can ground generated responses
+in authoritative business information.
+
+**Why it matters:** A pretrained LLM cannot be
+assumed to know how our business operates. We need
+to provide that knowledge without retraining the
+model whenever our business policies change.
 
 **Lead with the business problem, not the technology.** A pretrained LLM does not necessarily know how our business operates. We need to supply authoritative business knowledge when answering customer questions.
 
@@ -466,6 +478,45 @@ All five answers correct for the questions asked; cancellation omitted the full 
 - No further prompt changes; no new models or relevance filters.
 
 ## 10. Engineering themes, presentation takeaways and transition
+
+### Key takeaways: Supplying business knowledge
+
+**The Big Idea: RAG supplies business knowledge
+without retraining the model.**
+
+- RAG augments the prompt, not the model.
+- Semantic search retrieves knowledge; RAG uses that
+  knowledge to generate an answer.
+- Behavior, Intent and Knowledge are distinct
+  architectural concerns.
+- Prompt engineering guides behavior but does not
+  guarantee correctness.
+- Grounding does not guarantee correct reasoning.
+- Retrieval quality and answer correctness must be
+  evaluated independently.
+
+**Why it matters:** We can ground AI-generated
+responses in authoritative and evolving business
+knowledge without retraining the generative model.
+
+### Beyond RAG: Knowledge versus execution
+
+Knowing the business rules is not the same as
+correctly applying them.
+
+Our return eligibility experiments demonstrated
+that an LLM can retrieve and understand the
+applicable policy yet reach an incorrect conclusion.
+
+Critical deterministic business rules should be
+enforced by conventional application code, not
+delegated exclusively to a generative LLM.
+
+**Architectural progression:** We can now retrieve
+business knowledge and use it to generate grounded
+responses. Next, we will enable the application to
+invoke business capabilities through tool calling
+and the Model Context Protocol (MCP).
 
 - **AI engineering is still software engineering.**
 - **A proof of concept is an excuse to reduce scope, not an excuse to abandon engineering discipline.**

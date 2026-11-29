@@ -1,0 +1,37 @@
+[
+  {
+    "product_id": "PRD-001",
+    "name": "Dark Roast Coffee",
+    "unit_price": 16.99,
+    "available_quantity": 25,
+    "unit": "lb"
+  },
+  {
+    "product_id": "PRD-002",
+    "name": "Medium Roast Coffee",
+    "unit_price": 14.99,
+    "available_quantity": 40,
+    "unit": "lb"
+  },
+  {
+    "product_id": "PRD-003",
+    "name": "Light Roast Coffee",
+    "unit_price": 15.99,
+    "available_quantity": 0,
+    "unit": "lb"
+  },
+  {
+    "product_id": "PRD-004",
+    "name": "French Press",
+    "unit_price": 29.99,
+    "available_quantity": 12,
+    "unit": "each"
+  },
+  {
+    "product_id": "PRD-005",
+    "name": "Espresso Machine",
+    "unit_price": 249.99,
+    "available_quantity": 3,
+    "unit": "each"
+  }
+]

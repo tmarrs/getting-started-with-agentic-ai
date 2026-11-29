@@ -1,0 +1,16 @@
+[
+  {
+    "shipment_id": "SHP-001",
+    "order_id": "ORD-1001",
+    "carrier": "UPS",
+    "tracking_number": "TRACK-1001",
+    "status": "IN_TRANSIT"
+  },
+  {
+    "shipment_id": "SHP-002",
+    "order_id": "ORD-1003",
+    "carrier": "FedEx",
+    "tracking_number": "TRACK-1003",
+    "status": "DELIVERED"
+  }
+]
