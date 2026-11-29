@@ -70,6 +70,21 @@ AI introduces capabilities, abstractions and challenges. It builds upon existing
 
 Slide takeaway: **Probabilistic AI surrounded by deterministic software engineering.**
 
+### Day 1: The Big Idea
+
+**The Big Idea: LLMs can transform natural language
+into structured business data.**
+
+Prompt engineering guides model behavior. Structured
+output enables applications to consume generated
+information programmatically. Deterministic validation
+provides controls around probabilistic output.
+
+**Why it matters:** We can incorporate LLM capabilities
+into conventional business applications rather than
+simply build conversational interfaces.
+
+
 ## 3. Foundational concepts
 
 | Concept | Teaching point |
@@ -529,6 +544,43 @@ flowchart TD
 ```
 
 The diagram shows a target control flow; Demo 1 does not yet implement business validation or execute orders. Possible later controls include product catalog matching, customer confirmation and explicit approval for consequential operations.
+
+### Key takeaways: From natural language to business data
+
+**The Big Idea: LLMs can transform natural language
+into structured business data.**
+
+- An LLM is a capability of an application, not an
+  application by itself.
+- System prompts guide behavior but do not guarantee
+  compliance or business correctness.
+- Client libraries and frameworks provide encapsulation
+  and abstraction.
+- Structured output enables programmatic integration
+  with conventional application components.
+- Structural correctness does not guarantee semantic
+  correctness.
+- Deterministic validation provides essential controls
+  around probabilistic inference.
+
+**Why it matters:** LLMs can participate in business
+application workflows by transforming natural language
+into structured information that conventional software
+can process and validate.
+
+**Engineering lesson:** Our business domain model
+remains independent of our AI implementation.
+Separation of concerns, abstraction, loose coupling
+and data integrity still matter.
+
+AI engineering is still software engineering.
+
+**Architectural progression:** We can now generate
+responses and extract structured business information.
+However, our LLM cannot be assumed to know our
+business. Next, we will explore embeddings and
+semantic search to access relevant business knowledge.
+
 
 ## 9. Slide fodder backlog
 

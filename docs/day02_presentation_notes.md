@@ -9,6 +9,17 @@
 **Case study:** The Caffeinated Moose - Order Fulfillment
 
 ## 1. Presentation narrative: concepts versus vocabulary
+**The Big Idea: We are relating concepts, not just
+matching vocabulary.**
+
+Embeddings make semantic relationships mathematically
+measurable, enabling applications to retrieve relevant
+business knowledge even when customers use different
+terminology.
+
+**Why it matters:** Customers should not need to know
+the vocabulary of our business systems to find the
+information they need.
 
 **Lead with the business problem, not the technology.** Customers express the same intent in different words. How can software relate concepts rather than merely match vocabulary?
 
@@ -357,6 +368,38 @@ Actual results: POL-001 Return Policy 0.8836; POL-003 Order Cancellation 0.7985;
 - No generative LLM calls in these semantic search tests.
 
 Candidate slide: **Semantic Search Is Not Perfect**. Show both incorrect top rankings and the Broncos negative test (humorous result: Damaged Merchandise ranked first). Discuss retrieval quality, top-K, token efficiency and relevance guardrails. Do not tune away the imperfect results for the presentation.
+
+### Key takeaways: Relating concepts, not just matching vocabulary
+
+**The Big Idea: We are relating concepts, not just
+matching vocabulary.**
+
+- Embeddings make semantic relationships mathematically
+  measurable.
+- Embedding models and generative models serve different
+  architectural responsibilities.
+- Semantic search enables applications to retrieve
+  relevant business knowledge without requiring
+  customers to use predetermined terminology.
+- Semantic similarity does not guarantee relevance.
+  Retrieval quality must be validated.
+- Semantic search retrieves knowledge; it does not
+  generate answers.
+
+**Why it matters:** We have established a reusable
+architectural capability for accessing business
+knowledge independently of the generative model.
+
+**Engineering lesson:** Separation of concerns,
+explicit responsibilities, reproducibility and
+empirical validation remain fundamental to AI
+architecture. AI engineering is still software
+engineering.
+
+**Architectural progression:** We can now retrieve
+relevant business knowledge. Next, we will supply
+that knowledge to the generative model through
+Retrieval-Augmented Generation (RAG).
 
 ## 10. Transition to Day 3: RAG
 

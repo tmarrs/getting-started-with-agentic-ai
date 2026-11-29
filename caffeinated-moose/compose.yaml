@@ -39,6 +39,18 @@ services:
       - mongodb-config:/data/configdb
       - mongodb-search:/data/mongot
 
+  mcp-server:
+    image: python:3.13-slim
+    container_name: caffeinated-moose-mcp
+    working_dir: /app
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app:ro
+    command: >
+      sh -c "pip install --no-cache-dir mcp==1.30.0 &&
+             python -m demo04_mcp.mcp_server"
+
 volumes:
   ollama-data:
   mongodb-data:

@@ -1,0 +1,36 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "status": "SHIPPED",
+    "items": [
+      {
+        "product_id": "PRD-001",
+        "quantity": 5
+      },
+      {
+        "product_id": "PRD-004",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1002",
+    "status": "PROCESSING",
+    "items": [
+      {
+        "product_id": "PRD-002",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1003",
+    "status": "DELIVERED",
+    "items": [
+      {
+        "product_id": "PRD-005",
+        "quantity": 1
+      }
+    ]
+  }
+]
