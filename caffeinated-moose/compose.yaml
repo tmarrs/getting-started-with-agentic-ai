@@ -47,9 +47,15 @@ services:
       - "127.0.0.1:8000:8000"
     volumes:
       - .:/app:ro
+    environment:
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      MONGODB_URI: "mongodb://mongodb:27017/?directConnection=true"
     command: >
-      sh -c "pip install --no-cache-dir mcp==1.30.0 &&
-             python -m demo04_mcp.mcp_server"
+      sh -c "pip install --no-cache-dir
+      mcp==1.30.0
+      langchain-ollama==1.2.0
+      pymongo==4.20.2
+      && python -m demo04_mcp.mcp_server"
 
 volumes:
   ollama-data:

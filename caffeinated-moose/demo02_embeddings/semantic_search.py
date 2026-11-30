@@ -1,6 +1,7 @@
 
 """Retrieve business policies using semantic vector search."""
 
+import os
 import sys
 from time import perf_counter
 
@@ -20,7 +21,10 @@ def generate_query_embedding(query: str) -> list[float]:
 
     client = OllamaEmbeddings(
         model="nomic-embed-text:v1.5",
-        base_url="http://localhost:11434"
+        base_url=os.getenv(
+            "OLLAMA_BASE_URL",
+            "http://localhost:11434"
+        )
     )
 
     embedding = client.embed_query(query)
@@ -42,9 +46,9 @@ def search_policies(
         Matching business policies with similarity scores.
     """
 
-    mongodb_uri = (
-        "mongodb://127.0.0.1:27017/"
-        "?directConnection=true"
+    mongodb_uri = os.getenv(
+        "MONGODB_URI",
+        "mongodb://127.0.0.1:27017/?directConnection=true"
     )
 
     pipeline = [

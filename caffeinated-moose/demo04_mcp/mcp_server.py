@@ -3,6 +3,7 @@ from mcp.server.fastmcp import FastMCP
 from services.product_service import ProductService
 from services.order_service import OrderService
 from services.shipment_service import ShipmentService
+from services.policy_service import PolicyService
 
 
 mcp = FastMCP(
@@ -70,6 +71,29 @@ def get_shipment(order_id: str) -> str:
 
     return result
 
+
+# ------------------------------------------------------------
+# Retrieve relevant business policies
+# ------------------------------------------------------------
+@mcp.tool()
+def retrieve_business_policies(query: str) -> str:
+    """Retrieve relevant company policies for a customer question.
+
+    Use this tool for questions about returns, refunds,
+    shipping policies, order cancellations, damaged
+    merchandise, inventory policies and payment policies.
+
+    Args:
+        query: Customer question about business policies.
+
+    Returns:
+        Relevant business policy context.
+    """
+
+    service = PolicyService()
+    result = service.retrieve_business_policies(query)
+
+    return result
 
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
