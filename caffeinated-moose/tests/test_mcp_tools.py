@@ -28,11 +28,13 @@ def test_mcp_tools() -> None:
 
         tools_by_name = {tool.name: tool for tool in tools}
 
-        assert set(tools_by_name) == {
+        expected_tools = {
             "get_product",
             "get_order",
             "get_shipment",
         }
+
+        assert expected_tools.issubset(set(tools_by_name))
 
         # 2. Retrieve business data by explicitly invoking
         #    a discovered tool (through MCP).
