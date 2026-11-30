@@ -489,12 +489,12 @@ The speaker repeatedly identified scope and explanation issues. Preserve this fe
 | D4-12–13 MCP integration and end-to-end invocation | Complete |
 | D4-14 Success and not-found scenarios | Complete within reduced scope; malformed arguments deferred |
 | D4-15 Observed performance | Complete |
-| D4-16 Architecture diagrams | Drafted in this file |
-| D4-17 Presentation notes | Drafted; pending local save/review |
-| D4-18 Final regression and dependency verification | Pending |
-| D4-19 Git diff, commit, push, PR, merge, cleanup | Pending |
-| D4-20 Day 5 handoff | Pending |
+| D4-16 Architecture diagrams | Complete |
+| D4-17 Presentation notes | Complete |
+| D4-18 Final regression and dependency verification | Day 4: 26/26 passed; dependencies and Compose verified. Days 1–3 regression pending. |
+| D4-19 Git diff, commit, push, PR, merge, cleanup | Complete; main synchronized and working tree clean |
+| D4-20 Day 5 handoff | Complete |
 
-Final verification: run Day 4 pytest suite with Docker services running; check pip dependencies and Compose configuration; review Git diff and untracked files, confirm unnecessary dispatcher files are absent and staged output has no duplicate print block. Review earlier demos according to established regression scope. Record actual results before marking closure complete. Do not claim a full regression pass until observed.
+Final verification complete: All 26 Day 4 tests passed in 59.54 seconds. Docker services, Python dependencies, and Compose configuration verified. Git review completed with no whitespace errors. Unnecessary dispatcher files removed. End-of-test summary output intentionally retained and verified. Earlier standalone demonstrations were not rerun. D3-BUG-01 remains deferred to Days 5–6.
 
-Preparation schedule: finish Day 4 today; target Days 5–6 technical implementation by November 30, then slide/demo preparation December 1–5, freeze December 5, rehearse December 6–8, present December 9. Preserve overall talk structure until slide preparation.
+Preparation schedule: Day 4 completed November 29. Complete Days 5–6 technical implementation by November 30, then slide/demo preparation December 1–5, freeze December 5, rehearse December 6–8, present December 9. Preserve overall talk structure until slide preparation.
