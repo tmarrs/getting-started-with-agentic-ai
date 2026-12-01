@@ -10,6 +10,10 @@
 # building capabilities.
 # ============================================================
 
+import os
+
+from pymongo import MongoClient
+
 from time import perf_counter
 
 from demo02_embeddings.semantic_search import (
@@ -70,3 +74,49 @@ class PolicyService:
         print(f"\nPolicy retrieval time: {elapsed:.2f} seconds")
 
         return context
+
+    # --------------------------------------------------------
+    # Retrieve authoritative eligibility criteria
+    # --------------------------------------------------------
+    def get_eligibility_criteria(self, policy_id: str) -> dict:
+        """Retrieve structured eligibility criteria by policy ID.
+
+        Args:
+            policy_id: Unique business policy identifier.
+
+        Returns:
+            Authoritative business eligibility criteria.
+
+        Raises:
+            ValueError: If the policy or eligibility criteria
+                cannot be found.
+        """
+
+        mongodb_uri = os.getenv(
+            "MONGODB_URI",
+            "mongodb://127.0.0.1:27017/?directConnection=true"
+        )
+
+        with MongoClient(
+            mongodb_uri,
+            serverSelectionTimeoutMS=5000
+        ) as client:
+
+            collection = client["caffeinated_moose"]["policies"]
+
+            policy = collection.find_one(
+                {"policy_id": policy_id},
+                {"_id": 0, "eligibility": 1}
+            )
+
+        if policy is None:
+            raise ValueError(f"Policy not found: {policy_id}")
+
+        criteria = policy.get("eligibility")
+
+        if not isinstance(criteria, dict) or not criteria:
+            raise ValueError(
+                f"Eligibility criteria not found: {policy_id}"
+            )
+
+        return criteria

@@ -4,7 +4,11 @@
     "policy_id": "POL-001",
     "title": "Return Policy",
     "category": "Returns",
-    "content": "Customers may return unopened bags of coffee within 30 days of purchase. Opened bags cannot be returned. Refunds are issued to the original payment method."
+    "content": "Customers may return unopened bags of coffee within 30 days of purchase. Opened bags cannot be returned. Refunds are issued to the original payment method.",
+    "eligibility": {
+      "return_window_days": 30,
+      "allow_opened_merchandise": false
+    }
   },
   {
     "policy_id": "POL-002",
@@ -28,7 +32,10 @@
     "policy_id": "POL-005",
     "title": "Damaged Merchandise Policy",
     "category": "Returns",
-    "content": "Customers receiving damaged merchandise must report the damage within seven days of delivery. Damaged products are eligible for a replacement or full refund at no additional cost."
+    "content": "Customers receiving damaged merchandise must report the damage within seven days of delivery. Damaged products are eligible for a replacement or full refund at no additional cost.",
+    "eligibility": {
+      "reporting_window_days": 7
+    }
   },
   {
     "policy_id": "POL-006",

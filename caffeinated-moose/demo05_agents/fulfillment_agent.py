@@ -67,6 +67,19 @@ class FulfillmentAgent:
 
         tools = await client.get_tools()
 
+        # Restrict discovery to demo05_agents business capabilities.
+        supported_tools = {
+            "get_product",
+            "get_order",
+            "get_shipment",
+            "retrieve_business_policies",
+        }
+
+        tools = [
+            tool for tool in tools
+            if tool.name in supported_tools
+        ]
+
         print(
             f"Output - Available tools: "
             f"{[tool.name for tool in tools]}"
