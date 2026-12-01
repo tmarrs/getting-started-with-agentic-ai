@@ -33,6 +33,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from demo06_guardrails.intent_result import IntentResult
 from demo06_guardrails.fulfillment_state import FulfillmentState
+from demo06_guardrails.eligibility_input_validator import EligibilityInputValidator
 
 from pydantic import ValidationError
 
@@ -375,18 +376,33 @@ class FulfillmentAgent:
 
 
     # --------------------------------------------------------
-    # Tools node
+    # Tools Node
     #
-    # Deterministic:
-    # Retrieve business data by invoking the requested tools
-    # with the inferred arguments through MCP.
+    # Previous Node:
+    #   Inference (invoke_llm)
+    #
+    # Responsibilities:
+    #   1. Validate authoritative eligibility tool arguments
+    #      against the original customer request.
+    #   2. Execute the requested business tools through MCP.
+    #   3. Return the tool results and any corrected tool
+    #      arguments to the shared graph state.
+    #
+    # Input Guardrail:
+    #   Missing or unrecognized customer facts remain None.
+    #   Informational tool arguments remain unchanged.
+    #
+    # Next Node:
+    #   Inference (invoke_llm)
+    #
+    # Deterministic: No AI inference occurs in this method.
     # --------------------------------------------------------
     async def invoke_tools(
         self,
-        state: MessagesState,
+        state: FulfillmentState,
         config: RunnableConfig,
     ) -> MessagesState:
-        """Execute requested business tools through MCP."""
+        """Validate inputs and execute business tools."""
 
         if self.tool_node is None:
             raise RuntimeError("ToolNode has not been initialized.")
@@ -398,14 +414,55 @@ class FulfillmentAgent:
         if not isinstance(last_message, AIMessage):
             raise RuntimeError("Expected an AI message.")
 
-        # Display the requested tools and arguments.
+        # Obtain the original customer request, not any
+        # subsequent corrective guardrail instructions.
+        customer_message = next(
+            message
+            for message in state["messages"]
+            if isinstance(message, HumanMessage)
+        )
+
+        validator = EligibilityInputValidator()
+        validated_calls = []
+
+        # Validate arguments before executing business tools.
         for tool_call in last_message.tool_calls:
             print(f"Input - Tool: {tool_call['name']}")
             print(f"Input - Arguments: {tool_call['args']}")
 
-        # Delegate tool execution to LangGraph.
+            validated_arguments = validator.validate(
+                customer_message.content,
+                tool_call["name"],
+                tool_call["args"],
+            )
+
+            print(
+                f"Input Guardrail - Validated arguments: "
+                f"{validated_arguments}"
+            )
+
+            validated_calls.append({
+                **tool_call,
+                "args": validated_arguments,
+            })
+
+        # Preserve tool call IDs while replacing the
+        # unverified arguments with validated arguments.
+        validated_message = last_message.model_copy(
+            update={"tool_calls": validated_calls}
+        )
+
+        # Execute tools using the validated message.
+        validated_state = {
+            **state,
+            "messages": [
+                *state["messages"][:-1],
+                validated_message,
+            ],
+        }
+
         result = await self.tool_node.ainvoke(
-            state,
+            validated_state,
             config,
         )
 
@@ -414,7 +471,15 @@ class FulfillmentAgent:
             print(f"Output - Tool: {message.name}")
             print(f"Output - Business data: {message.content}")
 
+        # LangGraph replaces the original AI message using
+        # its existing message ID and adds the tool results.
+        result["messages"] = [
+            validated_message,
+            *result["messages"],
+        ]
+
         return result
+
 
     # --------------------------------------------------------
     # Conditional routing

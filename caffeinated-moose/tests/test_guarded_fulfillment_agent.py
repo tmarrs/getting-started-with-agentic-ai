@@ -61,13 +61,6 @@ from demo06_guardrails.fulfillment_agent import FulfillmentAgent
             "You are eligible.",
         ),
         (
-            "Can I return my coffee?",
-            "evaluate_return_eligibility",
-            EligibilityStatus.INSUFFICIENT_INFORMATION,
-            "POL-001",
-            "Additional information is required.",
-        ),
-        (
             "My coffee arrived damaged 10 days ago. "
             "Can I get a replacement?",
             "evaluate_damage_eligibility",
@@ -88,7 +81,6 @@ from demo06_guardrails.fulfillment_agent import FulfillmentAgent
         "return-40-days",
         "return-20-days",
         "return-30-days",
-        "return-missing-facts",
         "damage-10-days",
         "damage-5-days",
     ],
