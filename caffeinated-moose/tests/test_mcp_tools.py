@@ -25,8 +25,13 @@ def test_mcp_tools() -> None:
             print(f"\nName: {tool.name}")
             print(f"Description: {tool.description}")
             print(f"Arguments: {tool.args}")
+            print(f"Metadata: {tool.metadata}")
 
         tools_by_name = {tool.name: tool for tool in tools}
+
+        metadata = tools_by_name["get_product"].metadata
+        assert metadata is not None
+        assert metadata["_meta"]["category"] == "informational"
 
         expected_tools = {
             "get_product",

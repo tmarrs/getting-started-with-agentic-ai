@@ -4,6 +4,7 @@ from services.product_service import ProductService
 from services.order_service import OrderService
 from services.shipment_service import ShipmentService
 from services.policy_service import PolicyService
+from services.eligibility_service import EligibilityService
 
 
 mcp = FastMCP(
@@ -15,7 +16,7 @@ mcp = FastMCP(
 )
 
 
-@mcp.tool()
+@mcp.tool(meta={"category": "informational"})
 def get_product(product_name: str) -> str:
     """Retrieve product details, price and inventory availability.
 
@@ -34,7 +35,7 @@ def get_product(product_name: str) -> str:
     return result
 
 
-@mcp.tool()
+@mcp.tool(meta={"category": "informational"})
 def get_order(order_id: str) -> str:
     """Retrieve customer order details and order status.
 
@@ -53,7 +54,7 @@ def get_order(order_id: str) -> str:
     return result
 
 
-@mcp.tool()
+@mcp.tool(meta={"category": "informational"})
 def get_shipment(order_id: str) -> str:
     """Retrieve shipment status, carrier and tracking information.
 
@@ -75,7 +76,7 @@ def get_shipment(order_id: str) -> str:
 # ------------------------------------------------------------
 # Retrieve relevant business policies
 # ------------------------------------------------------------
-@mcp.tool()
+@mcp.tool(meta={"category": "informational"})
 def retrieve_business_policies(query: str) -> str:
     """Retrieve relevant company policies for a customer question.
 
@@ -94,6 +95,86 @@ def retrieve_business_policies(query: str) -> str:
     result = service.retrieve_business_policies(query)
 
     return result
+
+
+@mcp.tool(
+    meta={
+        "category": "authoritative_decision",
+        "required_for": "return_eligibility",
+    }
+)
+def evaluate_return_eligibility(
+    days_since_purchase: int | None = None,
+    is_opened: bool | None = None,
+) -> str:
+    """Evaluate whether merchandise is eligible for return.
+
+    Use this tool when a customer asks whether they can
+    return merchandise or qualify for a return.
+
+    Supply only known customer facts. Use None for
+    unknown information. Never invent customer facts.
+    """
+
+    policy_service = PolicyService()
+    eligibility_service = EligibilityService()
+
+    criteria = policy_service.get_eligibility_criteria("POL-001")
+
+    return_window = criteria["return_window_days"]
+    allow_opened = criteria["allow_opened_merchandise"]
+
+    if type(return_window) is not int:
+        raise ValueError("Invalid return policy window.")
+
+    if type(allow_opened) is not bool:
+        raise ValueError("Invalid merchandise condition policy.")
+
+    result = eligibility_service.evaluate_return_eligibility(
+        days_since_purchase=days_since_purchase,
+        is_opened=is_opened,
+        return_window_days=return_window,
+        allow_opened_merchandise=allow_opened,
+    )
+
+    return result.model_dump_json()
+
+
+@mcp.tool(
+    meta={
+        "category": "authoritative_decision",
+        "required_for": "damage_eligibility",
+    }
+)
+def evaluate_damage_eligibility(
+    days_since_delivery: int | None = None,
+) -> str:
+    """Evaluate eligibility for a damaged merchandise claim.
+
+    Use this tool when a customer asks whether damaged
+    merchandise qualifies for a replacement or refund.
+
+    Supply only known customer facts. Use None for
+    unknown information. Never invent customer facts.
+    """
+
+    policy_service = PolicyService()
+    eligibility_service = EligibilityService()
+
+    criteria = policy_service.get_eligibility_criteria("POL-005")
+
+    reporting_window = criteria["reporting_window_days"]
+
+    if type(reporting_window) is not int:
+        raise ValueError("Invalid damage reporting window.")
+
+    result = eligibility_service.evaluate_damage_eligibility(
+        days_since_delivery=days_since_delivery,
+        reporting_window_days=reporting_window,
+    )
+
+    return result.model_dump_json()
+
 
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
