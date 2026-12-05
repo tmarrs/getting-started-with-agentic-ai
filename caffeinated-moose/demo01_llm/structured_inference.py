@@ -1,10 +1,12 @@
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage
 
-from order import Order
+from demo01_llm.order import Order
 
 
-def main() -> None:
+def infer() -> Order:
+    """Extract structured order information using an LLM."""
+
     llm = ChatOllama(
         model="granite4:3b",
         base_url="http://localhost:11434",
@@ -34,8 +36,11 @@ def main() -> None:
         )
     ]
 
-    order = structured_llm.invoke(messages)
+    return structured_llm.invoke(messages)
 
+
+def main() -> None:
+    order = infer()
     print(order.model_dump_json(indent=2))
 
 
