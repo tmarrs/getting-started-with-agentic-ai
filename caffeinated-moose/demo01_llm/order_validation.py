@@ -1,6 +1,6 @@
 from pydantic import ValidationError
 
-from order_item import OrderItem
+from demo01_llm.order_item import OrderItem
 
 
 def main() -> None:

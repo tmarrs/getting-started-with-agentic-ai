@@ -2,7 +2,9 @@ from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage
 
 
-def main() -> None:
+def infer() -> str:
+    """Perform inference using LangChain."""
+
     llm = ChatOllama(
         model="granite4:3b",
         base_url="http://localhost:11434",
@@ -31,7 +33,11 @@ def main() -> None:
 
     response = llm.invoke(messages)
 
-    print(response.content)
+    return response.content
+
+
+def main() -> None:
+    print(infer())
 
 
 if __name__ == "__main__":

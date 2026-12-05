@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from order_item import OrderItem
+from demo01_llm.order_item import OrderItem
 
 
 class Order(BaseModel):

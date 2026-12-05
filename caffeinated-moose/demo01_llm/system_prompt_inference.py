@@ -1,7 +1,9 @@
 from ollama import Client
 
 
-def main() -> None:
+def infer() -> str:
+    """Perform inference using system and user prompts."""
+
     client = Client(host="http://localhost:11434")
 
     response = client.chat(
@@ -30,7 +32,11 @@ def main() -> None:
         options={"temperature": 0.1}
     )
 
-    print(response.message.content)
+    return response.message.content
+
+
+def main() -> None:
+    print(infer())
 
 
 if __name__ == "__main__":
